@@ -1,16 +1,16 @@
 ---
 title: "Running Whisper locally"
-parent: "Using Whisper in different environments"
+parent: "4. Using Whisper in different environments"
 nav_order: 1
 ---
 
 # Running Whisper locally
 
-Whisper can be installed and run directly on a personal computer. In this approach, audio files are processed on the user's own device, and no external service is required once the software has been installed.
+Whisper can be installed and run directly on a personal computer. In this approach, audio files are processed on the user's own device, and no external service is required once the software has been installed. 
 
-Running Whisper locally gives users direct control over the software, model selection, and transcription settings. It also allows audio files to remain on the local machine throughout the transcription process.
+Running Whisper locally gives users direct control over the software, model selection, and transcription settings. It also allows audio files to remain on the local machine throughout the transcription process. 
 
-The performance of a local installation depends on the available hardware. Smaller Whisper models can typically run on most modern computers, while larger models may require more powerful processors, graphics cards, or memory.
+The performance of a local installation depends on the available hardware. Smaller Whisper models can typically run on most modern computers, while larger models may require more powerful processors, graphics cards, or memory. 
 
 ## Prerequisites
 
@@ -19,7 +19,7 @@ Before starting:
 - Ensure that Python is installed on your computer.
 - Ensure that you have sufficient disk space for Whisper models and transcription outputs.
 - Prepare audio or video files in a supported format (e.g. `.wav`, `.mp3`, `.m4a`, `.flac` or `.ogg`).
-- Verify that your computer meets the requirements of the [selected model size](03-00-choosing-a-whisper-model.md).
+- Verify that your computer meets the requirements of the selected model size.
 - Have basic familiarity with the command line.
 
 ## Installing Whisper
@@ -41,11 +41,23 @@ source .venv/bin/activate
 </details>
 
 <details markdown="1">
-<summary><strong>Windows</strong></summary>
+<summary><strong>Windows (PowerShell)</strong></summary>
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\activate
+.venv\Scripts\Activate.ps1
+```
+
+</details>
+
+</details>
+
+<details markdown="1">
+<summary><strong>Windows (Command Prompt)</strong></summary>
+
+```cmd
+python -m venv .venv
+.venv\Scripts\activate.bat 
 ```
 
 </details>
@@ -60,7 +72,7 @@ pip install openai-whisper
 
 ### 3. Install FFmpeg
 
-Whisper uses FFmpeg to process audio and video files. If FFmpeg is not already installed on your computer, you will need to install it separately.
+Some operating systems may also require FFmpeg, which Whisper uses to process audio and video files. If FFmpeg is not already installed on your computer, you will need to install it separately.
 
 <details markdown="1">
 <summary><strong>Linux (Ubuntu / Debian)</strong></summary>
@@ -87,7 +99,7 @@ If you cannot use Homebrew, for example because you do not have administrator ri
 pip install imageio-ffmpeg
 ```
 
-This alternative requires one more step to make the FFmpeg executable accessible to Whisper:
+However, this alternative may require additional configuration to make the FFmpeg executable accessible to Whisper. On macOS, run: 
 
 ```shlocal
 export PATH="$(python -c 'import imageio_ffmpeg, os; print(os.path.dirname(imageio_ffmpeg.get_ffmpeg_exe()))'):$PATH"
@@ -95,18 +107,6 @@ export PATH="$(python -c 'import imageio_ffmpeg, os; print(os.path.dirname(image
 
 This adds the directory containing the FFmpeg executable to your terminal's `PATH` for the current session, allowing Whisper to locate it.
 
-</details>
-
-<details markdown="1">
-<summary><strong>Windows</strong></summary>
-
-Install FFmpeg using `winget`, then close and reopen your terminal:
-
-```powershell
-winget install Gyan.FFmpeg
-```
-
-</details>
 
 After installation, check whether FFmpeg is available:
 
@@ -114,7 +114,7 @@ After installation, check whether FFmpeg is available:
 ffmpeg --version
 ```
 
-If the command displays version information, FFmpeg is accessible from your terminal and you can proceed.
+If the command displays version information, FFmpeg is accessible from your terminal and you can proceed with the transcription instructions. 
 
 ## Transcribing an audio file
 
@@ -131,6 +131,8 @@ transcription-project/
 
 ### Running the transcription
 
+Once Whisper has been installed, a transcription can be generated using a command such as: 
+
 ```shlocal
 whisper recording.wav --model small --language en
 ```
@@ -138,7 +140,7 @@ whisper recording.wav --model small --language en
 In this example:
 
 - `recording.wav` is the audio file to be transcribed
-- `--model small` selects the Whisper [Small](03-03-small.md) model
+- `--model small` selects the Whisper small model size
 - `--language en` specifies that the recording is in English
 
 Additional options include:
@@ -148,9 +150,8 @@ Additional options include:
 
 If these are not specified, Whisper uses the default locations.
 
-### Audio files in another folder
+The terminal automatically looks for `recording.wav`v in the current folder. If the audio file is stored in another folder, you must tell Whisper where to find it by specifying the file path.  
 
-The terminal looks for `recording.wav` in the current folder. If the audio file is stored elsewhere, give Whisper the full file path:
 
 <details markdown="1">
 <summary><strong>Linux and macOS</strong></summary>
@@ -174,5 +175,5 @@ whisper C:\Users\user\recordings\recording.wav --model small --language en
 
 After the transcription is complete, Whisper generates output files containing the transcription in several formats, such as plain text (`.txt`) and subtitle files (`.srt` and `.vtt`).
 
-By default, these files are saved in the folder where you ran the command, unless you set another location with `--output_dir`. You can view the generated files by opening the folder in your file manager.
+These files are saved in the same directory as the original audio file unless another output location is specified with `--output_dir`. You can view the generated files by opening the folder on your computer using your file manager. 
 

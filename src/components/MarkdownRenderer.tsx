@@ -6,6 +6,7 @@ import rehypeKatex from "rehype-katex";
 import rehypeHighlight from "rehype-highlight";
 import { common } from "lowlight";
 import powershell from "highlight.js/lib/languages/powershell";
+import dos from "highlight.js/lib/languages/dos";
 import rehypeSlug from "rehype-slug";
 import { fromHtmlIsomorphic } from "hast-util-from-html-isomorphic";
 
@@ -395,8 +396,8 @@ export function MarkdownRenderer({ source, enableGlossary = true }: MarkdownRend
           [
             rehypeHighlight,
             {
-              languages: { ...common, powershell },
-              aliases: { bash: ["shlocal"], powershell: ["ps1"] },
+              languages: { ...common, powershell, dos },
+              aliases: { bash: ["shlocal"], powershell: ["ps1"], dos: ["cmd", "bat"] },
             },
           ],
           rehypeKatex,

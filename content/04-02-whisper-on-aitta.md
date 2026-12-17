@@ -1,7 +1,73 @@
 ---
 title: "Whisper on CSC's AI Inference platform Aitta"
-parent: "Using Whisper in different environments"
+parent: "4. Using Whisper in different environments"
 nav_order: 2
 ---
 
-# Whisper on CSC's AI Inference platform Aitta 
+# Whisper on Aitta – AI inference platform
+
+> **Requirements:** You need an active LUMI project.
+
+Aitta is the LUMI AI Factory's inference service, designed for testing and developing applications and workflows that require AI inference. It allows you to interact with large open-weight models running on LUMI's hardware without managing software installations, GPU resources, or batch jobs.
+
+For speech recognition, Aitta currently provides access to OpenAI's Whisper [Large-v3](03-06-large-v3.md) model. Because the model is hosted by Aitta, users can take advantage of LUMI's computational resources without needing direct access to GPUs or a local Whisper installation. If you require a different Whisper model size, a fine-tuned model, or more control over the transcription workflow, you can run the model yourself on LUMI ([chapter 5](05-whisper-workflow-on-lumi.md)).
+
+There are two ways to use Aitta:
+
+- **[Web interface](#web-interface)** for quick testing
+- **[OpenAI-compatible API](#aitta-api)** for developing applications and automated workflows
+
+For more information, see the [Aitta documentation](https://aitta.csc.fi/public) and the [Aitta website](https://aitta.csc.fi). There is also a [GitHub repository for using large language models (LLMs) through Aitta](ADD-LINK).
+
+## Web interface
+
+The easiest way to try speech recognition with Aitta is through the web interface. After logging in and selecting your LUMI project number, navigate to the Whisper model and either record audio directly or upload an audio file. The generated transcript is displayed in the same view.
+
+Neither the uploaded audio nor the generated transcript is stored, making the web interface suitable for testing the model and exploring its capabilities. For processing larger numbers of files, or for workflows where you need to save the results, use the Aitta API instead.
+
+**[ADD SCREENSHOT: Whisper in the Aitta web interface]**
+
+## Aitta API
+
+To use the API, you need an access token from the Aitta web page.
+
+> **Important:** Treat the token like a password and keep it secret. Do not share it or commit it to a Git repository.
+
+**[ADD SCREENSHOT: Where to get the access token]**
+
+The Aitta API is OpenAI-compatible, so the standard OpenAI Python library can be used to access it. Install the library first:
+
+```bash
+pip install openai
+```
+
+Then transcribe a recording:
+
+```python
+import openai
+
+client = openai.OpenAI(
+    api_key="<your token>",
+    base_url="https://aitta-api.csc.fi/openai/v1",
+)
+
+with open("recording.wav", "rb") as audio:
+    result = client.audio.transcriptions.create(
+        model="openai/whisper-large-v3",
+        file=audio,
+    )
+
+print(result.text)
+```
+
+Each recording is one API call. The rate limit for transcriptions is **200 requests per minute** per user or per access token.
+
+### Examples in the course repository
+
+Because the model runs on Aitta's infrastructure, your own code does not require a GPU and can run anywhere, even on your own computer. The [Aitta folder of the course repository](ADD-LINK) has two examples:
+
+| Example | Runs on | What it does |
+|---|---|---|
+| `transcribe_locally.py` | Your own computer | Transcribes your own recordings into text files |
+| `aitta_whisper_fleur.ipynb` | Jupyter on LUMI | Transcribes FLEURS test sentences, compares them with the correct transcripts, and calculates the [WER](07-evaluating-the-output.md) |
+

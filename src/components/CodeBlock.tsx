@@ -10,13 +10,25 @@ interface CodeBlockProps {
   highlightLines?: Set<number>;
 }
 
-const TERMINAL_LANGS = new Set(["bash", "shell", "zsh", "console", "shlocal", "powershell", "ps1"]);
+/** Local Windows terminals: their own prompt and window title. */
+const WINDOWS_TERMINALS: Record<string, { prompt: string; title: string }> = {
+  powershell: { prompt: "PS C:\\Users\\user>", title: "Windows PowerShell" },
+  ps1: { prompt: "PS C:\\Users\\user>", title: "Windows PowerShell" },
+  cmd: { prompt: "C:\\Users\\user>", title: "Command Prompt" },
+  bat: { prompt: "C:\\Users\\user>", title: "Command Prompt" },
+};
+
+const TERMINAL_LANGS = new Set([
+  "bash",
+  "shell",
+  "zsh",
+  "console",
+  "shlocal",
+  ...Object.keys(WINDOWS_TERMINALS),
+]);
 
 /** Terminal languages that show the student's own machine instead of LUMI. */
-const LOCAL_LANGS = new Set(["shlocal", "powershell", "ps1"]);
-
-/** Local Windows terminals: PowerShell prompt and window title. */
-const WINDOWS_LANGS = new Set(["powershell", "ps1"]);
+const LOCAL_LANGS = new Set(["shlocal", ...Object.keys(WINDOWS_TERMINALS)]);
 
 /** `.sh` scripts are shown as a file being edited (nano), not a live shell,
  *  so they get an editor chrome with no `user@machine` prompt. */
@@ -95,10 +107,10 @@ export function CodeBlock({
   const isTerminal = lang ? TERMINAL_LANGS.has(lang.toLowerCase()) : false;
   const isNano = lang ? NANO_LANGS.has(lang.toLowerCase()) : false;
   const isLocal = lang ? LOCAL_LANGS.has(lang.toLowerCase()) : false;
-  const isWindows = lang ? WINDOWS_LANGS.has(lang.toLowerCase()) : false;
+  const windows = lang ? WINDOWS_TERMINALS[lang.toLowerCase()] : undefined;
   const host = isLocal ? "laptop" : "LUMI";
-  const prompt = isWindows ? "PS C:\\Users\\user>" : `user@${host}:~$`;
-  const defaultTitle = isWindows ? "Windows PowerShell" : `user@${host}: ~`;
+  const prompt = windows?.prompt ?? `user@${host}:~$`;
+  const defaultTitle = windows?.title ?? `user@${host}: ~`;
 
   const onCopy = async () => {
     let text = "";
