@@ -1,6 +1,6 @@
 ---
 title: "Medium"
-parent: "Choosing a Whisper model"
+parent: "3. Choosing a Whisper model"
 nav_order: 4
 ---
 
