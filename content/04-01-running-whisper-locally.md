@@ -50,7 +50,6 @@ python -m venv .venv
 
 </details>
 
-</details>
 
 <details markdown="1">
 <summary><strong>Windows (Command Prompt)</strong></summary>
@@ -106,7 +105,7 @@ export PATH="$(python -c 'import imageio_ffmpeg, os; print(os.path.dirname(image
 ```
 
 This adds the directory containing the FFmpeg executable to your terminal's `PATH` for the current session, allowing Whisper to locate it.
-
+</details>
 
 After installation, check whether FFmpeg is available:
 
