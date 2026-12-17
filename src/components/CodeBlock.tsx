@@ -10,10 +10,13 @@ interface CodeBlockProps {
   highlightLines?: Set<number>;
 }
 
-const TERMINAL_LANGS = new Set(["bash", "shell", "zsh", "console", "shlocal"]);
+const TERMINAL_LANGS = new Set(["bash", "shell", "zsh", "console", "shlocal", "powershell", "ps1"]);
 
 /** Terminal languages that show the student's own machine instead of LUMI. */
-const LOCAL_LANGS = new Set(["shlocal"]);
+const LOCAL_LANGS = new Set(["shlocal", "powershell", "ps1"]);
+
+/** Local Windows terminals: PowerShell prompt and window title. */
+const WINDOWS_LANGS = new Set(["powershell", "ps1"]);
 
 /** `.sh` scripts are shown as a file being edited (nano), not a live shell,
  *  so they get an editor chrome with no `user@machine` prompt. */
@@ -65,13 +68,13 @@ function wrapLines(children: React.ReactNode, highlight?: Set<number>): React.Re
   ));
 }
 
-function wrapTerminalLines(children: React.ReactNode, host: string): React.ReactNode {
+function wrapTerminalLines(children: React.ReactNode, prompt: string): React.ReactNode {
   const lines = splitIntoLines(children);
   while (lines.length > 1 && lines[lines.length - 1].length === 0) lines.pop();
   return lines.map((parts, i) => (
     <span key={i} className="terminal-line code-line">
       <span className="terminal-prompt" aria-hidden="true">
-        user@{host}:~$&nbsp;
+        {prompt}&nbsp;
       </span>
       <span className="terminal-command">{parts.length > 0 ? parts : "\u200B"}</span>
     </span>
@@ -92,7 +95,10 @@ export function CodeBlock({
   const isTerminal = lang ? TERMINAL_LANGS.has(lang.toLowerCase()) : false;
   const isNano = lang ? NANO_LANGS.has(lang.toLowerCase()) : false;
   const isLocal = lang ? LOCAL_LANGS.has(lang.toLowerCase()) : false;
+  const isWindows = lang ? WINDOWS_LANGS.has(lang.toLowerCase()) : false;
   const host = isLocal ? "laptop" : "LUMI";
+  const prompt = isWindows ? "PS C:\\Users\\user>" : `user@${host}:~$`;
+  const defaultTitle = isWindows ? "Windows PowerShell" : `user@${host}: ~`;
 
   const onCopy = async () => {
     let text = "";
@@ -114,7 +120,7 @@ export function CodeBlock({
   };
 
   const wrapped = isTerminal
-    ? wrapTerminalLines(children, host)
+    ? wrapTerminalLines(children, prompt)
     : wrapLines(children, highlightLines);
 
   if (isNano) {
@@ -169,7 +175,7 @@ export function CodeBlock({
         <div className="terminal-chrome flex items-center justify-between px-3 py-1.5">
           <div className="w-16" />
           <span className="font-sans text-xs text-terminal-chrome-fg truncate">
-            {title ?? `user@${host}: ~`}
+            {title ?? defaultTitle}
           </span>
           <div className="flex items-center gap-1.5">
             <button

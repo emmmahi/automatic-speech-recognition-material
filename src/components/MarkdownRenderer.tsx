@@ -4,6 +4,8 @@ import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import rehypeHighlight from "rehype-highlight";
+import { common } from "lowlight";
+import powershell from "highlight.js/lib/languages/powershell";
 import rehypeSlug from "rehype-slug";
 import { fromHtmlIsomorphic } from "hast-util-from-html-isomorphic";
 
@@ -390,7 +392,13 @@ export function MarkdownRenderer({ source, enableGlossary = true }: MarkdownRend
           rehypeRaw,
           rehypeSlug,
           rehypeCopyHeadingButtons,
-          [rehypeHighlight, { aliases: { bash: ["shlocal"] } }],
+          [
+            rehypeHighlight,
+            {
+              languages: { ...common, powershell },
+              aliases: { bash: ["shlocal"], powershell: ["ps1"] },
+            },
+          ],
           rehypeKatex,
         ]}
         components={{

@@ -33,7 +33,7 @@ Open a terminal application (Command Prompt or PowerShell on Windows, Terminal o
 <details markdown="1">
 <summary><strong>Linux and macOS</strong></summary>
 
-```bash
+```shlocal
 python3 -m venv .venv
 source .venv/bin/activate
 ```
@@ -54,7 +54,7 @@ python -m venv .venv
 
 Once the virtual environment has been activated, install Whisper using Python's package manager, pip:
 
-```bash
+```shlocal
 pip install openai-whisper
 ```
 
@@ -65,7 +65,7 @@ Whisper uses FFmpeg to process audio and video files. If FFmpeg is not already i
 <details markdown="1">
 <summary><strong>Linux (Ubuntu / Debian)</strong></summary>
 
-```bash
+```shlocal
 sudo apt update
 sudo apt install ffmpeg
 ```
@@ -77,19 +77,19 @@ sudo apt install ffmpeg
 
 Install FFmpeg using [Homebrew](https://brew.sh):
 
-```bash
+```shlocal
 brew install ffmpeg
 ```
 
 If you cannot use Homebrew, for example because you do not have administrator rights, you can install the `imageio-ffmpeg` Python package instead:
 
-```bash
+```shlocal
 pip install imageio-ffmpeg
 ```
 
 This alternative requires one more step to make the FFmpeg executable accessible to Whisper:
 
-```bash
+```shlocal
 export PATH="$(python -c 'import imageio_ffmpeg, os; print(os.path.dirname(imageio_ffmpeg.get_ffmpeg_exe()))'):$PATH"
 ```
 
@@ -110,7 +110,7 @@ winget install Gyan.FFmpeg
 
 After installation, check whether FFmpeg is available:
 
-```bash
+```shlocal
 ffmpeg --version
 ```
 
@@ -131,7 +131,7 @@ transcription-project/
 
 ### Running the transcription
 
-```bash
+```shlocal
 whisper recording.wav --model small --language en
 ```
 
@@ -155,7 +155,7 @@ The terminal looks for `recording.wav` in the current folder. If the audio file 
 <details markdown="1">
 <summary><strong>Linux and macOS</strong></summary>
 
-```bash
+```shlocal
 whisper /home/user/recordings/recording.wav --model small --language en
 ```
 

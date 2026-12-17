@@ -1,16 +1,15 @@
 ---
-title: "Introduction to automatic speech recognition"
+title: "1. Introduction to automatic speech recognition"
 nav_order: 2
 ---
 
-# Introduction to automatic speech recognition
+# 1. Introduction to automatic speech recognition
 
-The ongoing digitalization of society has led to a rapid increase in the amount of digital data being created, collected, and stored. Alongside text, images and video, large volumes of audio data are now generated through interviews, meetings, lectures, podcasts, media content and voice-based technologies. Working with audio recordings can be challenging, as listening to and manually transcribing spoken content is often a time-consuming process. Automatic speech recognition (ASR) systems help address this challenge by automatically converting speech into written text.  
+The ongoing digitalization of society has led to a rapid increase in the amount of digital data being created, collected, and stored. Alongside text, images and video, large volumes of audio data are now generated through interviews, meetings, lectures, podcasts, media content, and voice-based technologies. Working with audio recordings can be challenging, as listening to and manually transcribing spoken content is often a time-consuming process. Automatic speech recognition (ASR) systems help address this challenge by automatically converting speech into written text.  
 
 ASR, short for automatic speech recognition, is a field of artificial intelligence that focuses on enabling computers to recognize and transcribe human speech. In a speech-to-text workflow, an ASR system analyzes an audio recording, identifies the spoken words, and generates a written transcription of the speech. Modern ASR systems can process recordings in many languages and transform spoken content that can be analyzed, edited, shared, and used as research data.  
 
 Speech-to-text refers to the process of automatically converting spoken language into written text. Instead of requiring a person to listen to an audio recording and manually type what was said, a speech-to-text system performs this task automatically. The ability to convert speech into text has become increasingly important in research, education, and business. By transforming audio content into a text format, speech recordings become easier to work with, store, and process using digital tools. Speech-to-text technology can also serve as the foundation of a wide range of other tasks, including text analysis, information retrieval, and language technology applications.  
-
  
 
 ## Introduction to Whisper 
