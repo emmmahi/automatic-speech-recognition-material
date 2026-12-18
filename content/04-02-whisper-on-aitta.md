@@ -25,7 +25,7 @@ The easiest way to try speech recognition with Aitta is through the web interfac
 
 Neither the uploaded audio nor the generated transcript is stored, making the web interface suitable for testing the model and exploring its capabilities. For processing larger numbers of files, or for workflows where you need to save the results, use the Aitta API instead.
 
-**[ADD SCREENSHOT: Whisper in the Aitta web interface]**
+![Aitta web interface after logging in, showing the available AI models](./assets/aitta-logged-in-view.png)
 
 ## Aitta API
 
@@ -33,7 +33,9 @@ To use the API, you need an access token from the Aitta web page.
 
 > **Important:** Treat the token like a password and keep it secret. Do not share it or commit it to a Git repository.
 
-**[ADD SCREENSHOT: Where to get the access token]**
+You can create one by selecting **Generate token** in the top-right corner of the Aitta web page.
+
+![Generate token link in the Aitta navigation bar](./assets/aitta-generate-token.png)
 
 The Aitta API is OpenAI-compatible. This means it accepts requests in the same format as OpenAI's own API, so you can use the standard `openai` Python library. The library is only used as a client. Because `base_url` points to Aitta, **your audio is sent to Aitta and processed on LUMI, not sent to OpenAI**.
 
@@ -60,6 +62,7 @@ with open("recording.wav", "rb") as audio:
 
 print(result.text)
 ```
+For supported audio formats and further parameters, refer to the [OpenAI Transcriptions Request Specification](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create). Audio files are limited to 25 MiB.
 
 Each recording is one API call. The rate limit for transcriptions is **200 requests per minute** per user or per access token.
 
