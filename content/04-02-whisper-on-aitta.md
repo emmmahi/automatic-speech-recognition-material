@@ -73,7 +73,7 @@ For supported audio formats and further parameters, refer to the [OpenAI Transcr
 
 Each recording is one API call. The rate limit for transcriptions is **200 requests per minute** per user or per access token.
 
-### Using Aitta from your own computer or the Jupyter app on LUMI
+## Using Aitta from your own computer or the Jupyter app on LUMI
 
 Because the model runs on Aitta's infrastructure, your own code does not require a GPU and can run anywhere, even on your own computer. The [ADD:Aitta folder of the course repository](ADD-LINK) has two examples:
 
