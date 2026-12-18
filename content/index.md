@@ -27,4 +27,3 @@ The hands-on parts use example code from [ADD:repository name](repository-URL): 
 6. **[Fine-tuning ASR models](06-fine-tuning-asr-models.md)** – When fine-tuning helps, how ASR models relate to large language models, and how the training settings affect the results.
 7. **[Evaluating the output](07-evaluating-the-output.md)** – How to review a transcript, recognize the types of errors that matter for your purpose, and compare models with simple error rates.
 
-See also the [Glossary](glossary.md) for key terms.
