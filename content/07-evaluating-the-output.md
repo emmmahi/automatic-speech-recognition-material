@@ -1,9 +1,9 @@
 ---
-title: "Evaluating the output"
+title: "7. Evaluating the output"
 nav_order: 8
 ---
 
-# Evaluating the output
+# 7. Evaluating the output
 
 ## Why evaluate a ready transcript?
 

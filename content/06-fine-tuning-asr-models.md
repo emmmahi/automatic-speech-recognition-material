@@ -1,6 +1,6 @@
 ---
-title: "Fine-tuning ASR models"
+title: "6. Understand fine-tuning ASR models"
 nav_order: 7
 ---
 
-# Chapter 6: Fine-tuning ASR models
+# 6. Understand fine-tuning ASR models

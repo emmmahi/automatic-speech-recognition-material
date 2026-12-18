@@ -1,6 +1,6 @@
 ---
-title: "Whisper workflow on LUMI"
+title: "5. Whisper workflow on LUMI"
 nav_order: 6
 ---
 
-# Chapter 5: Whisper workflow on LUMI
+# 5. Whisper workflow on LUMI
