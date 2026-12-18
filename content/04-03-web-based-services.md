@@ -26,7 +26,7 @@ One advantage of Hugging Face is that it offers many different Whisper applicati
 1. Open the [Hugging Face website](https://huggingface.co/).
 2. Select **Spaces** from the main navigation menu.
 
-   **[ADD SCREENSHOT: Spaces in the Hugging Face navigation menu]**
+![Huggingace Spaces selection](./assets/hugginface_select_spaces.png)
 
 3. Search for "Whisper" in the **Filter by name** search bar.
 4. Browse the available Whisper applications. You can also search for a particular model, e.g. by typing "Whisper large-v2".
@@ -42,7 +42,7 @@ Examples of working Whisper-spaces are [Whisper Web](https://huggingface.co/spac
 1. Open [Whisper Web](https://huggingface.co/spaces/Xenova/whisper-web) and load the desired audio file. You can paste a link, choose a file from your computer, or record audio directly.
 2. Once you have uploaded the audio, you can change the settings. Open them from the **Settings** icon in the lower right corner. The following window opens:
 
-   **[ADD SCREENSHOT: Whisper Web settings window]**
+![Huggingace Whisper settings](./assets/huggingface-select-setting-for-whisper.png)
 
 3. Choose the settings:
    - Depending on the current version of the Space, a selection of Whisper model sizes may be available. If you check the **Quantized** box, additional model sizes become available.
@@ -59,7 +59,7 @@ Examples of working Whisper-spaces are [Whisper Web](https://huggingface.co/spac
 2. Once the audio is selected, press **Load model**.
 3. Once the model has loaded, set the language of the transcription in the lower right corner.
 
-   **[ADD SCREENSHOT: Language selection in Whisper Timestamped]**
+![Huggingace Whisper Timestamped](./assets/huggingface-select-settings-for-whisper-timestamped.png)
 
 4. Press **Run model**. Whisper Timestamped does not have any additional setting options.
 5. When the model has finished running, the transcript appears underneath the audio file. You can copy the text from there or download the transcript as a JSON file, which is the only download format.

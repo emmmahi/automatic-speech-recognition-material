@@ -21,7 +21,7 @@ For more information, see the [Aitta documentation](https://docs.lumi-supercompu
 
 ## Web interface
 
-The easiest way to try speech recognition with Aitta is through the web interface. After logging in and selecting your LUMI project number, navigate to the Whisper model. If the model is `Offline`,  select `Start model`.  Either record audio directly or upload an audio file. The generated transcript is displayed in the same view.
+The easiest way to try speech recognition with Aitta is through the web interface. After logging in and selecting your LUMI project number, navigate to the Whisper model. If the model is `Offline`,  select `Start model` and wait for Aitta to allocate the necessary computing resources and load the model. Either record audio directly or upload an audio file. The generated transcript is displayed in the same view.
 
 
 ![Aitta web interface after logging in, showing the available AI models](./assets/aitta-logged-in-view.png)
