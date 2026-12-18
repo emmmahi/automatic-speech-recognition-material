@@ -33,9 +33,14 @@ Neither the uploaded audio nor the generated transcript is stored, making the we
 
 To use the API, you need an access token from the Aitta web page.
 
+**Generating an access token**
+1. Go to aitta-auth.csc.fi/myToken, or click the Generate token link on the Aitta homepage. 
+2. Log in with your Haka, MyAccessId/Puhuri or CSC account. 
+3. Select one of your LUMI projects. Your access token will be tied to this project. If you have only one LUMI project, you may not see the corresponding screen. 
+4. The next page displays your access token. You can copy it by clicking on the small clipboard icon. 
+
 > **Important:** Treat the token like a password and keep it secret. Do not share it or commit it to a Git repository.
 
-You can create one by selecting **Generate token** in the top-right corner of the Aitta web page. Select your LUMI-project number and then you are able to copy the token. For more detailed guidance, visit [LUMI Docs - Aitta inference service](https://docs.lumi-supercomputer.eu/laif/inference/aitta/#get-your-access-token).
 
 ![Generate token link in the Aitta navigation bar](./assets/aitta-generate-token.png)
 
