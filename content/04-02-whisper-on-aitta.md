@@ -17,7 +17,7 @@ There are two ways to use Aitta:
 - **[Web interface](#web-interface)** for quick testing
 - **[OpenAI-compatible API](#aitta-api)** for developing applications and automated workflows
 
-For more information, see the [Aitta documentation](https://aitta.csc.fi/public) and the [Aitta website](https://aitta.csc.fi). There is also a [GitHub repository for using large language models (LLMs) through Aitta](ADD-LINK).
+For more information, see the [Aitta documentation](https://docs.lumi-supercomputer.eu/laif/inference/aitta/) and the [Aitta website](https://aitta.csc.fi). There is also a [GitHub repository for using large language models (LLMs) through Aitta](ADD-LINK).
 
 ## Web interface
 
@@ -35,13 +35,14 @@ To use the API, you need an access token from the Aitta web page.
 
 **[ADD SCREENSHOT: Where to get the access token]**
 
-The Aitta API is OpenAI-compatible, so the standard OpenAI Python library can be used to access it. Install the library first:
+The Aitta API is OpenAI-compatible. This means it accepts requests in the same format as OpenAI's own API, so you can use the standard `openai` Python library. The library is only used as a client. Because `base_url` points to Aitta, **your audio is sent to Aitta and processed on LUMI, not sent to OpenAI**.
 
-```bash
-pip install openai
-```
+In the example below:
 
-Then transcribe a recording:
+- `api_key` is your Aitta access token.
+- `base_url` directs the requests to Aitta instead of OpenAI.
+- `model` selects Whisper Large-v3. 
+- `recording.wav` is the audio file to be transcribed, and `result.text` contains the finished transcript.
 
 ```python
 import openai
@@ -62,9 +63,9 @@ print(result.text)
 
 Each recording is one API call. The rate limit for transcriptions is **200 requests per minute** per user or per access token.
 
-### Examples in the course repository
+### Using Aitta from your own computer or the Jupyter app on LUMI
 
-Because the model runs on Aitta's infrastructure, your own code does not require a GPU and can run anywhere, even on your own computer. The [Aitta folder of the course repository](ADD-LINK) has two examples:
+Because the model runs on Aitta's infrastructure, your own code does not require a GPU and can run anywhere, even on your own computer. The [ADD:Aitta folder of the course repository](ADD-LINK) has two examples:
 
 | Example | Runs on | What it does |
 |---|---|---|

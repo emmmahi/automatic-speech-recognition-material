@@ -14,16 +14,12 @@ Hugging Face is a platform that hosts open-source artificial intelligence models
 
 One advantage of Hugging Face is that it offers many different Whisper applications, called [Spaces](https://huggingface.co/spaces). A Space is a web application that provides access to a machine learning model through a graphical interface. Different Spaces may offer different features. For example, some applications support timestamps, while others focus on simple transcription. Hugging Face is particularly useful for users who want to experiment with Whisper before installing any software or gaining experience with command-line tools.
 
-## Before you begin
-
-Make sure that:
+**Before you begin make sure that:**
 
 - Your audio file is available on your computer.
 - The file is in a supported audio format.
 - Processing the data through an external service complies with the relevant data protection requirements.
 - The data does not contain sensitive information that should not be uploaded to third-party services.
-
-> **Note:** For recordings that contain personal or confidential information, use a secure environment such as [Sensitive Data Desktop](04-05-whisper-on-sensitive-data-desktop.md) instead.
 
 ## Accessing Whisper through Hugging Face
 
@@ -34,12 +30,10 @@ Make sure that:
 
 3. Search for "Whisper" in the **Filter by name** search bar.
 4. Browse the available Whisper applications. You can also search for a particular model, e.g. by typing "Whisper large-v2".
-5. Choose an application that is marked as **Running** and allows you to upload audio files.
+5. everal Whisper applications are available. Choose an application that is marked as **Running** and allows you to upload audio files.
 
-Examples of working Whisper Spaces for audio files:
 
-- [Whisper Web](https://huggingface.co/spaces/Xenova/whisper-web)
-- [Whisper Timestamped](https://huggingface.co/spaces/Xenova/whisper-word-level-timestamps)
+Examples of working Whisper-spaces are [Whisper Web](https://huggingface.co/spaces/Xenova/whisper-web) and [Whisper Timestamped](https://huggingface.co/spaces/Xenova/whisper-word-level-timestamps). Both are currently available, working spaces for audio files.  
 
 ## How to use Whisper in Hugging Face
 

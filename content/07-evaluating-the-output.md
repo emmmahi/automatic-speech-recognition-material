@@ -125,7 +125,7 @@ Or:
 > **Audio:** Several **participants** completed the survey.<br>
 > **Transcript:** Several **participant** completed the survey.
 
-In these examples, the intended word is generally recognizable, but the grammatical form differs from the original speech.
+In these examples, the intended word is generally recognisable, but the grammatical form differs from the original speech.
 
 Morphological errors are less common than lexical and omission errors, but they can still influence meaning and grammatical interpretation.
 
@@ -133,8 +133,8 @@ Morphological errors are less common than lexical and omission errors, but they 
 
 Pragmatic errors occur when the literal words may be plausible, but the meaning or communicative function differs from the original speech. For example, a statement may be transcribed as a question, or a question may be transcribed as a statement:
 
-> **Audio:** You completed the survey**.**<br>
-> **Transcript:** You completed the survey**?**
+> **Audio:** You completed the survey.<br>
+> **Transcript:** You completed the survey?
 
 Although the words are identical, the communicative meaning changes.
 
@@ -196,7 +196,7 @@ When reviewing transcripts, unusual words, unexpected phrases, or information th
 
 Orthographic errors involve differences in writing conventions rather than speech recognition itself. These include:
 
-- Capitalization
+- Capitalisation
 - Punctuation
 - Formatting
 - Representation of proper nouns

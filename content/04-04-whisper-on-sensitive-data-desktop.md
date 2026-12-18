@@ -61,7 +61,7 @@ Whisper can be installed through the **SD Software Installer**. After installati
 
 Open a terminal inside SD Desktop and navigate to the directory containing your audio file. To transcribe a recording:
 
-```bash
+```
 whisper recording.mp3 --model medium --threads 4
 ```
 
@@ -79,7 +79,7 @@ Once processing is complete, Whisper automatically generates transcription outpu
 
 Specify the language spoken in the recording like this:
 
-```bash
+```
 whisper recording.mp3 \
   --model large \
   --language English \
@@ -92,7 +92,7 @@ Specifying the language may improve the processing speed and can help prevent in
 
 Some versions of Whisper available in SD Desktop support **diarization**, which attempts to identify and separate different speakers within a recording. For example:
 
-```bash
+```
 whisper interview.mp4 \
   --model large \
   --diarize pyannote_v3.0 \
@@ -105,7 +105,7 @@ In this example, Whisper attempts to identify two different speakers in the inte
 
 You can specify an output directory using the `-o` parameter:
 
-```bash
+```
 whisper recording.mp3 \
   --model large \
   --language English \
