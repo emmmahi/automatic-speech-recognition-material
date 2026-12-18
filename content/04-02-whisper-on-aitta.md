@@ -33,7 +33,7 @@ To use the API, you need an access token from the Aitta web page.
 
 > **Important:** Treat the token like a password and keep it secret. Do not share it or commit it to a Git repository.
 
-You can create one by selecting **Generate token** in the top-right corner of the Aitta web page.
+You can create one by selecting **Generate token** in the top-right corner of the Aitta web page. Select your LUMI-project number and then you are able to copy the token. For more detailed guidance, visit [LUMI Docs - Aitta inference service](https://docs.lumi-supercomputer.eu/laif/inference/aitta/#get-your-access-token).
 
 ![Generate token link in the Aitta navigation bar](./assets/aitta-generate-token.png)
 
