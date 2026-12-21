@@ -24,7 +24,7 @@ If you are new to LUMI here are some resources for you:
 
 ## Before you start
 
-You need a LUMI account and a project with GPU resources, and you should know how to submit batch jobs (ADD LINK). The code is in the course repository: [LINK: repository URL]. Follow Step 0 of its README once to set up the Python environment. After that, every step below is one `sbatch` command, given from the repository's main folder.
+You need a LUMI account and a project with GPU resources, and you should know how to submit batch jobs. For more information access for eg. [LUMI AIF onboarding materials](https://lumi-ai-factory.github.io/LUMI_AIF_Onboarding/#the-lumi-workflow). The code is in the course repository: [LINK: repository URL]. Follow Step 0 of its README once to set up the Python environment. After that, every step below is one `sbatch` command, given from the repository's main folder.
 
 | Step | Script | What it does |
 |---|---|---|
@@ -90,17 +90,21 @@ Larger models need more GPU memory. Each GPU has 64 GB, and if a run doesn't fit
 sbatch whisper/finetune_1gpu.sh --data fleurs-fi –quick --model openai/whisper-large-v3 --batch_size 8
 ```
 
-For the largest models, `finetune_8gpu.sh` uses a full node (8 GPUs).
+If the quick run finishes and saves its model, that batch size fits. [Chapter 6](06-fine-tuning-asr-models.md) explains why memory runs out, and how `--grad_acc` lets you train with a small batch size without changing the training result.
+
+
+To train faster or for the largest models, `finetune_8gpu.sh` uses a full node (8 GPUs).
 
 ```bash
 sbatch whisper/finetune_8gpu.sh --data fleurs-fi --model openai/whisper-large-v3 --batch_size 8
 ```
 
-If the quick run finishes and saves its model, that batch size fits. [Chapter 6](06-fine-tuning-asr-models.md) explains why memory runs out, and how `--grad_acc` lets you train with a small batch size without changing the training result.
+Each GPU gets its own copy of the model and a share of the sentences, so the training is faster, but the model must still fit on one GPU: use the batch size that worked in the quick run. This way of training is called data-parallel training (PyTorch DDP); the [LUMI AI Guide](https://github.com/Lumi-supercomputer/LUMI-AI-Guide/tree/main/05-multi-gpu-and-node#pytorch-ddp) explains how it works on LUMI. 
 
-Evaluation needs much less memory than training, but `evaluate.sh` also has `--batch_size` (16 by default) if a large model runs out of memory there.
 
-**Look at:** `loss` and `eval_wer` in the log should go down during training. The last lines give your model's name, e.g. `whisper-small-fi`. The model is saved in `asr-data/models/whisper-small-fi/final`.
+*Evaluation needs much less memory than training, but `evaluate.sh` also has `--batch_size` (16 by default) if a large model runs out of memory there.*
+
+**Look at:** `loss` and `eval_wer` in the log should go down during training. The last lines give your model's name, e.g. `whisper-small-fi-finetuned`. The model is saved in `asr-data/models/whisper-small-fi-finetund/final`.
 
 ## 5.3 Compare models
 
@@ -108,7 +112,7 @@ The same evaluation script compares models when you give it several. Use the Fin
 
 ```bash
 sbatch whisper/evaluate.sh --data fleurs-fi \
---models openai/whisper-small whisper-small-fi
+--models openai/whisper-small whisper-small-fi-finetuned
 ```
 
 Both models transcribe the same test sentences, so the scores are directly comparable. If the fine-tuned model has a clearly lower WER and CER, fine-tuning helped; `side_by_side.tsv` shows which errors disappeared. You can add more models to the comparison, e.g. `openai/whisper-large-v3-turbo`.
@@ -120,7 +124,7 @@ Both models transcribe the same test sentences, so the scores are directly compa
 Steps 5.1–5.3 use recordings that have correct transcripts, so the models can be scored. To transcribe recordings that have no transcripts, copy them to a folder on `/scratch` and use `transcribe.sh` with any model, including your fine-tuned one:
 
 ```bash
-sbatch whisper/transcribe.sh --audio /scratch/project_xxx/$USER/my_audio/ --model whisper-small-fi
+sbatch whisper/transcribe.sh --audio /scratch/project_xxx/$USER/my_audio/ --model whisper-small-fi-finetuned
 ```
 
 Recordings can be in any common format and of any length. Transcribing doesn't need the data preparation of 5.0: any recording, in any common format and of any length, can be transcribed as it is.
