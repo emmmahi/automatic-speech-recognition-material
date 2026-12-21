@@ -17,7 +17,7 @@ There are two ways to use Aitta:
 - **[Web interface](#web-interface)** for quick testing
 - **[OpenAI-compatible API](#aitta-api)** for developing applications and automated workflows
 
-For more information, see the [Aitta documentation](https://docs.lumi-supercomputer.eu/laif/inference/aitta/) and the [Aitta website](https://aitta.csc.fi). There is also a [GitHub repository for using large language models (LLMs) through Aitta](ADD-LINK).
+For more information, see the [Aitta documentation](https://docs.lumi-supercomputer.eu/laif/inference/aitta/) and the [Aitta website](https://aitta.csc.fi). There is also a [GitHub repository for using large language models (LLMs) through Aitta](https://lumi-ai-factory.github.io/llm-inference-using-aitta/README.html).
 
 ## Web interface
 
