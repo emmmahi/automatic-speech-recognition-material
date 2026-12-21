@@ -47,6 +47,6 @@ The number of sentences behind each update is the **effective batch size**:
 effective batch = batch size per GPU x grad_acc x number of GPUs
 ```
 
-**Example:** fine-tuning whisper-large-v3 on 8 GPUs with the default batch size of 16 runs out of memory at the first step. With `--batch_size 4` it fits **[TO CHECK: peak memory]**. The effective batch drops from 128 to 32, which suits the small FLEURS data better anyway: about 85 updates per epoch instead of 21. Add `--grad_acc 4` to keep the original effective batch without using more memory.
+**Example:** fine-tuning whisper-large-v3 on 8 GPUs with the default batch size of 16 runs out of memory at the first step. With `--batch_size 4` it fits. The effective batch drops from 128 to 32, which suits the small FLEURS data better anyway: about 85 updates per epoch instead of 21. Add `--grad_acc 4` to keep the original effective batch without using more memory.
 
 > **Tip:** Because the memory per GPU is the same on 1 and 8 GPUs, you can find a batch size that fits with short `--quick` runs on a single GPU. If even small batches do not fit, **gradient checkpointing** saves memory by recomputing intermediate results, at the cost of slower training.
