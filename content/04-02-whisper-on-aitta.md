@@ -82,3 +82,4 @@ Because the model runs on Aitta's infrastructure, your own code does not require
 | `transcribe_locally.py` | Your own computer | Transcribes your own recordings into text files |
 | `aitta_whisper_fleur.ipynb` | Jupyter on LUMI | Transcribes FLEURS test sentences, compares them with the correct transcripts, and calculates the [WER](07-evaluating-the-output.md) |
 
+To run the script on your own computer, create a Python virtual environment and add your access token to a `.env` file. The notebook reads the FLEURS data prepared on LUMI, so run `prepare_data.sh` first ([section 5.0](05-whisper-workflow-on-lumi.md)). Step-by-step instructions for both are in the [README of the Aitta folder](ADD-LINK).
