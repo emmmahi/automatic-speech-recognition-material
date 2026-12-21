@@ -77,7 +77,7 @@ In this course, recognition errors are divided into four categories:
 - [Morphological errors](#morphological-errors)
 - [Pragmatic errors](#pragmatic-errors)
 
-### Lexical errors
+**Lexical errors**
 
 Lexical errors occur when Whisper selects the wrong word. For example:
 
@@ -97,7 +97,7 @@ When reviewing transcripts, pay particular attention to:
 
 These are often more difficult for ASR systems to recognize correctly than common words.
 
-### Phonological errors
+**Phonological errors**
 
 Phonological errors occur when Whisper confuses words that sound similar. For example:
 
@@ -113,7 +113,7 @@ Phonological errors are more likely to occur when:
 - Speakers have strong accents.
 - Words are pronounced unclearly or reduced in conversational speech.
 
-### Morphological errors
+**Morphological errors**
 
 Morphological errors occur when Whisper recognizes the word itself but produces the wrong grammatical form. For example:
 
@@ -129,7 +129,7 @@ In these examples, the intended word is generally recognisable, but the grammati
 
 Morphological errors are less common than lexical and omission errors, but they can still influence meaning and grammatical interpretation.
 
-### Pragmatic errors
+**Pragmatic errors**
 
 Pragmatic errors occur when the literal words may be plausible, but the meaning or communicative function differs from the original speech. For example, a statement may be transcribed as a question, or a question may be transcribed as a statement:
 
@@ -154,7 +154,7 @@ In this course, representation errors are divided into three categories:
 - [Addition errors](#addition-errors)
 - [Orthographic errors](#orthographic-errors)
 
-### Omission errors
+**Omission errors**
 
 Omission errors occur when words or phrases that were present in the recording are missing from the transcript. For example:
 
@@ -179,7 +179,7 @@ When evaluating transcripts, ask:
 
 For some uses, omissions are beneficial because they improve readability. For others, such as linguistic research, they may represent a significant loss of information.
 
-### Addition errors
+**Addition errors**
 
 Addition errors occur when Whisper inserts words that were not present in the original speech. For example:
 
@@ -192,7 +192,7 @@ Addition errors can be particularly problematic because they introduce informati
 
 When reviewing transcripts, unusual words, unexpected phrases, or information that cannot be heard in the original recording should be examined carefully.
 
-### Orthographic errors
+**Orthographic errors**
 
 Orthographic errors involve differences in writing conventions rather than speech recognition itself. These include:
 
