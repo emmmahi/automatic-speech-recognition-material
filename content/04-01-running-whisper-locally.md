@@ -65,7 +65,7 @@ python -m venv .venv
 
 Once the virtual environment has been activated, install Whisper using Python's package manager, pip:
 
-```shlocal
+```shlocal venv
 pip install openai-whisper
 ```
 

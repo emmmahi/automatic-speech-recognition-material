@@ -272,12 +272,16 @@ function parseCodeMeta(meta?: string): {
   title?: string;
   highlightLines?: Set<number>;
   showLineNumbers?: boolean;
+  venv?: string;
 } {
   if (!meta) return {};
   const out: ReturnType<typeof parseCodeMeta> = {};
   const titleMatch = meta.match(/title=(?:"([^"]+)"|'([^']+)'|(\S+))/);
   if (titleMatch) out.title = titleMatch[1] ?? titleMatch[2] ?? titleMatch[3];
   if (/(?:^|\s)showLineNumbers(?:\s|$)/.test(meta)) out.showLineNumbers = true;
+  // `venv` or `venv=name`: show an activated virtual environment in the prompt.
+  const venvMatch = meta.match(/(?:^|\s)venv(?:=(\S+))?(?=\s|$)/);
+  if (venvMatch) out.venv = venvMatch[1] ?? ".venv";
   const range = meta.match(/\{([\d,\s-]+)\}/);
   if (range) {
     const set = new Set<number>();
@@ -474,6 +478,7 @@ export function MarkdownRenderer({ source, enableGlossary = true }: MarkdownRend
                 title={parsed.title}
                 showLineNumbers={parsed.showLineNumbers}
                 highlightLines={parsed.highlightLines}
+                venv={parsed.venv}
               >
                 {child.props.children}
               </CodeBlock>

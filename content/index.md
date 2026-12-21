@@ -24,6 +24,6 @@ The hands-on parts use example code from [ADD:repository name](repository-URL): 
 3. **[Choosing a Whisper model](03-00-choosing-a-whisper-model.md)** – How the Whisper model sizes differ, and how to choose one that fits your purpose.
 4. **[Using Whisper in different environments](04-00-using-whisper-in-different-environments.md)** – How to use Whisper on your own computer, through Aitta, Hugging Face, and in Sensitive Data Desktop for confidential recordings. Using LUMI is covered in the next part.
 5. **[Whisper workflow on LUMI](05-whisper-workflow-on-lumi.md)** – A complete hands-on workflow on LUMI: prepare data, test a ready model, fine-tune it on Finnish and compare the results. *Requires a LUMI project.*
-6. **[Fine-tuning ASR models](06-fine-tuning-asr-models.md)** – When fine-tuning helps, how ASR models relate to large language models, and how the training settings affect the results.
+6. **[Understand fine-tuning ASR models](06-fine-tuning-asr-models.md)** – When fine-tuning helps, how ASR models relate to large language models, and how the training settings affect the results.
 7. **[Evaluating the output](07-evaluating-the-output.md)** – How to review a transcript, recognize the types of errors that matter for your purpose, and compare models with simple error rates.
 

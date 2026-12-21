@@ -8,6 +8,8 @@ interface CodeBlockProps {
   title?: string;
   showLineNumbers?: boolean;
   highlightLines?: Set<number>;
+  /** Name of an activated virtual environment, shown before the prompt. */
+  venv?: string;
 }
 
 /** Local Windows terminals: their own prompt and window title. */
@@ -99,6 +101,7 @@ export function CodeBlock({
   title,
   showLineNumbers,
   highlightLines,
+  venv,
 }: CodeBlockProps) {
   const [copied, setCopied] = React.useState(false);
   const ref = React.useRef<HTMLPreElement>(null);
@@ -109,7 +112,8 @@ export function CodeBlock({
   const isLocal = lang ? LOCAL_LANGS.has(lang.toLowerCase()) : false;
   const windows = lang ? WINDOWS_TERMINALS[lang.toLowerCase()] : undefined;
   const host = isLocal ? "laptop" : "LUMI";
-  const prompt = windows?.prompt ?? `user@${host}:~$`;
+  const basePrompt = windows?.prompt ?? `user@${host}:~$`;
+  const prompt = venv ? `(${venv}) ${basePrompt}` : basePrompt;
   const defaultTitle = windows?.title ?? `user@${host}: ~`;
 
   const onCopy = async () => {
