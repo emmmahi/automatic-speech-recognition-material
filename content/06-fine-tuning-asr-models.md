@@ -7,6 +7,9 @@ nav_order: 7
 
 This chapter explains how speech recognition models relate to large language models (LLMs), when fine-tuning helps, and how the training settings affect the result and the GPU memory.
 
+For working code, see [Chapter 5](05-whisper-workflow-on-lumi.md): it finetunes Whisper on the Finnish FLEURS data on LUMI, using the scripts in the [course repository](ADD-LINK).
+
+
 ## 6.1 ASR models and LLMs
 
 Speech recognition models are built from the same parts as LLMs: transformer networks that write text one token (a word or part of a word) at a time. The difference is that ASR model writes down what is said in an audio recording, while an LLM continues a text prompt.
