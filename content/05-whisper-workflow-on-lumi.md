@@ -7,6 +7,9 @@ nav_order: 6
 
 This chapter has two parts. Sections 5.0-5.3 are a fine-tuning workflow on LUMI: you prepare a speech dataset, test a ready Whisper model on it, fine-tune the model on Finnish, and measure whether fine-tuning helped. Everything in this workflow, starting from how the data is prepared, is designed for training and scoring models. Section 5.4 is separate: it transcribes your own recordings with any model, ready or fine-tuned, and needs no data preparation.
 
+![Diagram of the workflow](./assets/whisper-workflow.svg)
+*Figure 5.1. Whisper workflow on LUMI. Diagram created with the help of Claude (Anthropic).*
+
 ## New to LUMI?
 
 If you are new to LUMI here are some resources for you:
