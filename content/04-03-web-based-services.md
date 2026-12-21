@@ -30,7 +30,7 @@ One advantage of Hugging Face is that it offers many different Whisper applicati
 
 3. Search for "Whisper" in the **Filter by name** search bar.
 4. Browse the available Whisper applications. You can also search for a particular model, e.g. by typing "Whisper large-v2".
-5. everal Whisper applications are available. Choose an application that is marked as **Running** and allows you to upload audio files.
+5. Several Whisper applications are available. Choose an application that is marked as **Running** and allows you to upload audio files.
 
 
 Examples of working Whisper-spaces are [Whisper Web](https://huggingface.co/spaces/Xenova/whisper-web) and [Whisper Timestamped](https://huggingface.co/spaces/Xenova/whisper-word-level-timestamps). Both are currently available, working spaces for audio files.  
