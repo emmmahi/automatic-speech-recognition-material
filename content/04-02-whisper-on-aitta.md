@@ -27,7 +27,7 @@ For more information, see the [Aitta documentation](https://docs.lumi-supercompu
 
 ![aitta-model-states-view.png](./assets/aitta-model-states-view.png)
 
-The easiest way to try speech recognition with Aitta is through the web interface. After logging in and selecting your LUMI project number, navigate to the Whisper model. The model's status is shown as `Offline`, `Loading` or `Online`, shown in the image above. If the model is `Offline`, select the model and click `Start model`: Aitta allocates the necessary computing resources and loads the model, and the status changes to `Loading`. Starting the model may take several minutes. When the status is `Online`, add your audio with one of the two symbols: the **upload symbol** (an arrow pointing up) uploads an audio file, and the **microphone symbol** records audio directly in the browser (**Record** → **Stop**). Then select **Submit**. The transcript appears in the **Output** box below.
+The easiest way to try speech recognition with Aitta is through the web interface. After logging in and selecting your LUMI project number, navigate to the Whisper model. The model's status is shown as `Offline`, `Loading` or `Online`, shown in the image above. If the model is `Offline`, select the model and click `Start model`: Aitta allocates the necessary computing resources and loads the model, and the status changes to `Loading`. Starting the model may take several minutes. When the status is `Online`, add your audio with one of the two symbols: the **upload symbol** allows to upload an audio file, and the **microphone symbol** allows recording audio directly in the browser (select**Record**, then **Stop**). After recording, select **Submit**. The transcript appears in the **Output** box below.
 
 
 ![aitta-whisper-chat-view.png](./assets/aitta-whisper-chat-view.png)
@@ -42,7 +42,7 @@ Neither the uploaded audio nor the generated transcript is stored, making the we
 To use the API, you need an access token from the Aitta web page.
 
 **Generating an access token**
-1. Go to aitta-auth.csc.fi/myToken, or click the Generate token link on the Aitta homepage. 
+1. Go to aitta-auth.csc.fi/myToken, or click the **Generate token** link on the Aitta homepage. 
 2. Log in with your Haka, MyAccessId/Puhuri or CSC account. 
 3. Select one of your LUMI projects. Your access token will be tied to this project. If you have only one LUMI project, you may not see the corresponding screen. 
 4. The next page displays your access token. You can copy it by clicking on the small clipboard icon. 
@@ -50,7 +50,6 @@ To use the API, you need an access token from the Aitta web page.
 > **Important:** Treat the token like a password and keep it secret. Do not share it or commit it to a Git repository.
 
 
-![Generate token link in the Aitta navigation bar](./assets/aitta-generate-token.png)
 
 The Aitta API is OpenAI-compatible. This means it accepts requests in the same format as OpenAI's own API, so you can use the standard `openai` Python library. The library is only used as a client. Because `base_url` points to Aitta, **your audio is sent to Aitta and processed on LUMI, not sent to OpenAI**.
 
