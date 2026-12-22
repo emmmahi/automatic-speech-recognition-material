@@ -12,22 +12,30 @@ Aitta is the LUMI AI Factory's inference service, designed for testing and devel
 
 For speech recognition, Aitta currently provides access to OpenAI's Whisper [Large-v3](03-06-large-v3.md) model. Because the model is hosted by Aitta, users can take advantage of LUMI's computational resources without needing direct access to GPUs or a local Whisper installation. If you require a different Whisper model size, a fine-tuned model, or more control over the transcription workflow, you can run the model yourself on LUMI ([chapter 5](05-whisper-workflow-on-lumi.md)).
 
-There are two ways to use Aitta:
+![trancription-models-view.png](./assets/trancription-models-view.png)
+
+
+There are two ways to use Whisper through Aitta:
 
 - **[Web interface](#web-interface)** for quick testing
 - **[OpenAI-compatible API](#aitta-api)** for developing applications and automated workflows
 
 For more information, see the [Aitta documentation](https://docs.lumi-supercomputer.eu/laif/inference/aitta/) and the [Aitta website](https://aitta.csc.fi). There is also a [GitHub repository for using large language models (LLMs) through Aitta](https://lumi-ai-factory.github.io/llm-inference-using-aitta/README.html).
 
+
 ## Web interface
 
-The easiest way to try speech recognition with Aitta is through the web interface. After logging in and selecting your LUMI project number, navigate to the Whisper model. If the model is `Offline`,  select `Start model` and wait for Aitta to allocate the necessary computing resources and load the model. Either record audio directly or upload an audio file. The generated transcript is displayed in the same view.
+![aitta-model-states-view.png](./assets/aitta-model-states-view.png)
+
+The easiest way to try speech recognition with Aitta is through the web interface. After logging in and selecting your LUMI project number, navigate to the Whisper model. The model's status is shown as `Offline`, `Loading` or `Online`, shown in the image above. If the model is `Offline`, select the model and click `Start model`: Aitta allocates the necessary computing resources and loads the model, and the status changes to `Loading`. Starting the model may take several minutes. When the status is `Online`, add your audio with one of the two symbols: the **upload symbol** (an arrow pointing up) uploads an audio file, and the **microphone symbol** records audio directly in the browser (**Record** → **Stop**). Then select **Submit**. The transcript appears in the **Output** box below.
 
 
-![Aitta web interface after logging in, showing the available AI models](./assets/aitta-logged-in-view.png)
+![aitta-whisper-chat-view.png](./assets/aitta-whisper-chat-view.png)
 
 
 Neither the uploaded audio nor the generated transcript is stored, making the web interface suitable for testing the model and exploring its capabilities. For processing larger numbers of files, or for workflows where you need to save the results, use the Aitta API instead.
+
+
 
 ## Aitta API
 
