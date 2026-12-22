@@ -107,7 +107,32 @@ export PATH="$(python -c 'import imageio_ffmpeg, os; print(os.path.dirname(image
 This adds the directory containing the FFmpeg executable to your terminal's `PATH` for the current session, allowing Whisper to locate it.
 </details>
 
-After installation, check whether FFmpeg is available:
+</details>
+
+
+<details markdown="1">
+<summary><strong>Windows</strong></summary>
+
+On Windows, FFmpeg can be installed using a package manager such as Chocolatey or Scoop. 
+
+If you have Chocolatey installed, open Command Prompt or PowerShell and run: 
+
+```cmd
+choco install ffmpeg 
+```
+
+Alternatively, if you have Scoop installed, run: 
+
+
+```cmd
+scoop install ffmpeg 
+```
+
+You only need to use one of these methods. 
+
+</details>
+
+After installation, close and reopen your terminal to ensure that FFmpeg is accessible. Then check the installation by running:
 
 ```shlocal
 ffmpeg --version
